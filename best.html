@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swikrit Digital Library v6.0 – Ultra Premium</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg-main:#050b18;
+      --bg-card:rgba(15,23,42,.85);
+      --bg-card-soft:rgba(15,23,42,.7);
+      --border-soft:rgba(148,163,184,.4);
+      --accent-blue:#00bfff;
+      --accent-gold:#ffd700;
+      --text-main:#e5e7eb;
+      --text-soft:#9ca3af;
+    }
+
+    body{
+      background:var(--bg-main);
+      color:var(--text-main);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 15% 20%,rgba(0,191,255,.18),transparent 45%),
+        radial-gradient(circle at 80% 80%,rgba(255,215,0,.14),transparent 45%);
+      z-index:-1;
+    }
+
+    /* nav */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:12px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(5,11,24,.92);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border-soft);
+      z-index:999;
+    }
+
+    .logo{
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:.08em;
+      color:var(--accent-blue);
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .logo span{
+      color:var(--accent-gold);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:14px;
+    }
+
+    .nav-links a{
+      color:var(--text-main);
+      text-decoration:none;
+      font-weight:600;
+      transition:.25s;
+    }
+
+    .nav-links a:hover{
+      color:var(--accent-gold);
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .nav-actions button{
+      padding:7px 14px;
+      border-radius:999px;
+      border:1px solid var(--border-soft);
+      background:rgba(15,23,42,.9);
+      color:var(--text-main);
+      font-size:12px;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .nav-actions button:hover{
+      border-color:var(--accent-blue);
+      color:var(--accent-blue);
+    }
+
+    /* sections */
+    main{
+      padding-top:80px;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:32px;
+      margin-bottom:30px;
+      color:var(--accent-blue);
+      text-shadow:0 0 14px rgba(0,191,255,.5);
+    }
+
+    .section-title span{
+      color:var(--accent-gold);
+    }
+
+    /* hero */
+    .hero{
+      min-height:90vh;
+      background:
+        radial-gradient(circle at 0% 0%,rgba(0,0,0,.7),transparent 55%),
+        linear-gradient(rgba(0,0,0,.75),rgba(5,11,24,.95)),
+        url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1800&q=80');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 10%;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-overlay-orbit{
+      position:absolute;
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      border:1px dashed rgba(148,163,184,.4);
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      animation:spin 26s linear infinite;
+      opacity:.4;
+    }
+
+    @keyframes spin{
+      from{transform:translate(-50%,-50%) rotate(0deg);}
+      to{transform:translate(-50%,-50%) rotate(360deg);}
+    }
+
+    .hero-content{
+      position:relative;
+      max-width:780px;
+      animation:fadeUp 1.4s ease;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    .hero-title{
+      font-size:46px;
+      margin-bottom:16px;
+      line-height:1.15;
+    }
+
+    .hero-title span{
+      background:linear-gradient(120deg,var(--accent-blue),var(--accent-gold));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .hero-subtitle{
+      font-size:17px;
+      color:var(--text-soft);
+      max-width:640px;
+      margin:0 auto 22px;
+    }
+
+    .hero-badges{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:18px;
+    }
+
+    .hero-badge{
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,.5);
+      background:rgba(15,23,42,.85);
+      font-size:11px;
+      color:var(--text-soft);
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .btn{
+      padding:12px 26px;
+      border:none;
+      border-radius:999px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition:.25s;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent-blue),#6366f1);
+      color:white;
+      box-shadow:0 14px 32px rgba(37,99,235,.55);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 42px rgba(37,99,235,.7);
+    }
+
+    .btn-gold{
+      background:var(--accent-gold);
+      color:#111827;
+      box-shadow:0 12px 30px rgba(250,204,21,.5);
+    }
+
+    .btn-gold:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 40px rgba(250,204,21,.65);
+    }
+
+    .btn-ghost{
+      background:rgba(15,23,42,.9);
+      color:var(--text-main);
+      border:1px solid var(--border-soft);
+    }
+
+    .btn-ghost:hover{
+      border-color:var(--accent-gold);
+      color:var(--accent-gold);
+      background:rgba(15,23,42,1);
+    }
+
+    /* cards */
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      background:var(--bg-card);
+      border-radius:18px;
+      padding:20px;
+      border:1px solid var(--border-soft);
+      box-shadow:0 20px 46px rgba(15,23,42,1);
+      backdrop-filter:blur(16px);
+      transition:.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at 0% 0%,rgba(0,191,255,.18),transparent 55%);
+      opacity:0;
+      transition:.4s;
+    }
+
+    .card:hover::before{
+      opacity:.7;
+    }
+
+    .card:hover{
+      transform:translateY(-6px) translateZ(0);
+      border-color:rgba(56,189,248,.9);
+    }
+
+    .card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:14px;
+      margin-bottom:12px;
+      transition:.35s;
+    }
+
+    .card:hover img{
+      transform:scale(1.03);
+    }
+
+    /* stats */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .stat{
+      background:var(--bg-card-soft);
+      border-radius:18px;
+      padding:26px;
+      text-align:center;
+      border:1px solid var(--border-soft);
+      box-shadow:0 18px 40px rgba(15,23,42,.95);
+    }
+
+    .stat h2{
+      font-size:30px;
+      margin-bottom:6px;
+      background:linear-gradient(120deg,var(--accent-blue),var(--accent-gold));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .stat p{
+      color:var(--text-soft);
+      font-size:14px;
+    }
+
+    /* search */
+    .search-bar{
+      text-align:center;
+      margin-bottom:32px;
+    }
+
+    .search-wrapper{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(15,23,42,.9);
+      border-radius:999px;
+      border:1px solid var(--border-soft);
+      padding:4px 10px;
+    }
+
+    .search-wrapper input{
+      border:none;
+      background:transparent;
+      color:var(--text-main);
+      padding:10px 12px;
+      width:260px;
+      outline:none;
+      font-size:14px;
+    }
+
+    .search-wrapper button{
+      border:none;
+      background:transparent;
+      color:var(--accent-blue);
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    /* forms */
+    input,select,textarea{
+      width:100%;
+      padding:11px 12px;
+      margin:8px 0 14px;
+      border-radius:10px;
+      border:1px solid var(--border-soft);
+      background:#020617;
+      color:var(--text-main);
+      font-size:14px;
+      outline:none;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--accent-blue);
+      box-shadow:0 0 0 1px rgba(56,189,248,.7);
+    }
+
+    textarea{
+      min-height:80px;
+      resize:vertical;
+    }
+
+    /* whatsapp */
+    .whatsapp{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      width:60px;
+      height:60px;
+      background:#25D366;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:30px;
+      text-decoration:none;
+      z-index:9999;
+      box-shadow:0 0 22px rgba(37,211,102,.7);
+      color:white;
+      transition:.25s;
+    }
+
+    .whatsapp:hover{
+      transform:scale(1.08);
+    }
+
+    /* notification */
+    #notification{
+      position:fixed;
+      top:18px;
+      right:18px;
+      background:linear-gradient(135deg,var(--accent-blue),#22c55e);
+      padding:14px 18px;
+      border-radius:12px;
+      display:none;
+      z-index:9999;
+      font-weight:600;
+      font-size:14px;
+      color:#0b1120;
+      box-shadow:0 16px 38px rgba(15,23,42,1);
+    }
+
+    /* loader */
+    #loader{
+      position:fixed;
+      inset:0;
+      background:#020617;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:9998;
+    }
+
+    .loader-content{
+      text-align:center;
+      animation:pulse 1.6s infinite;
+    }
+
+    .loader-content h1{
+      font-size:24px;
+      margin-bottom:6px;
+    }
+
+    .loader-content p{
+      font-size:13px;
+      color:var(--text-soft);
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);opacity:.9;}
+      50%{transform:scale(1.03);opacity:1;}
+      100%{transform:scale(1);opacity:.9;}
+    }
+
+    /* progress */
+    progress{
+      appearance:none;
+      width:100%;
+      height:18px;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    progress::-webkit-progress-bar{
+      background:#020617;
+    }
+
+    progress::-webkit-progress-value{
+      background:linear-gradient(90deg,var(--accent-blue),var(--accent-gold));
+    }
+
+    /* footer */
+    footer{
+      padding:32px 10% 40px;
+      text-align:center;
+      background:#020617;
+      border-top:1px solid var(--border-soft);
+      margin-top:40px;
+      font-size:14px;
+      color:var(--text-soft);
+    }
+
+    footer h2{
+      font-size:20px;
+      margin-bottom:6px;
+      color:var(--text-main);
+    }
+
+    footer a{
+      color:var(--accent-gold);
+      text-decoration:none;
+    }
+
+    /* admin badge */
+    .admin-badge{
+      position:fixed;
+      left:18px;
+      bottom:22px;
+      padding:6px 14px;
+      border-radius:999px;
+      background:var(--accent-gold);
+      color:#111827;
+      font-size:13px;
+      font-weight:600;
+      text-decoration:none;
+      z-index:9999;
+      transition:.25s;
+    }
+
+    .admin-badge:hover{
+      background:#fefce8;
+      transform:scale(1.05);
+    }
+
+    /* admin modal */
+    #adminModal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.8);
+      z-index:9997;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .admin-box{
+      background:#020617;
+      padding:26px;
+      border-radius:16px;
+      width:320px;
+      border:1px solid var(--border-soft);
+      text-align:center;
+      box-shadow:0 20px 46px rgba(15,23,42,1);
+    }
+
+    .admin-box h2{
+      color:var(--accent-gold);
+      margin-bottom:14px;
+    }
+
+    #loginError{
+      color:#f97373;
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    /* theme toggle */
+    .theme-toggle{
+      position:fixed;
+      top:90px;
+      right:18px;
+      z-index:9996;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .theme-toggle button{
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid var(--border-soft);
+      background:rgba(15,23,42,.95);
+      color:var(--text-main);
+      font-size:11px;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .theme-toggle button:hover{
+      border-color:var(--accent-blue);
+      color:var(--accent-blue);
+    }
+
+    /* responsive */
+    @media(max-width:768px){
+      nav{
+        padding:10px 6%;
+      }
+      .nav-links{
+        display:none;
+      }
+      .hero-title{
+        font-size:32px;
+      }
+      .hero-subtitle{
+        font-size:14px;
+      }
+      .search-wrapper input{
+        width:180px;
+      }
+      section{
+        padding:60px 6%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- loader -->
+  <div id="loader">
+    <div class="loader-content">
+      <h1>📚 Swikrit Digital Library</h1>
+      <p>Loading ultra‑premium experience...</p>
+    </div>
+  </div>
+
+  <!-- nav -->
+  <nav>
+    <div class="logo">
+      📚 SWIKRIT <span>LIBRARY</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#stats">Stats</a>
+      <a href="#books">Books</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#membership">Members</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="nav-actions">
+      <button onclick="location.href='#membership'">Login</button>
+      <button onclick="location.href='#books'">Explore</button>
+    </div>
+  </nav>
+
+  <!-- theme toggle -->
+  <div class="theme-toggle">
+    <button onclick="setTheme('dark')">🌙 Dark</button>
+    <button onclick="setTheme('gold')">⭐ Gold</button>
+    <button onclick="setTheme('amoled')">🖤 AMOLED</button>
+    <button onclick="setTheme('light')">☀ Light</button>
+  </div>
+
+  <!-- whatsapp -->
+  <a href="https://wa.me/9779800000000" class="whatsapp">💬</a>
+
+  <!-- notification -->
+  <div id="notification">Notification</div>
+
+  <!-- admin badge -->
+  <a href="#admin" onclick="showAdminLogin()" class="admin-badge">⚙ Admin</a>
+
+  <!-- admin modal -->
+  <div id="adminModal">
+    <div class="admin-box">
+      <h2>Admin Login</h2>
+      <input id="adminUser" placeholder="Username" />
+      <input id="adminPass" type="password" placeholder="Password" />
+      <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="loginAdmin()">Login</button>
+      <p id="loginError"></p>
+    </div>
+  </div>
+
+  <main>
+    <!-- hero -->
+    <section class="hero" id="home">
+      <div class="hero-overlay-orbit"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Your personal <span>digital library</span> for study, focus & growth.
+        </h1>
+        <p class="hero-subtitle">
+          Central hub for books, notes, question banks and research—organized like a real pro platform,
+          designed for serious learners.
+        </p>
+
+        <div class="hero-badges">
+          <div class="hero-badge">NEB · Grade 11 & 12</div>
+          <div class="hero-badge">Physics · Math · Chemistry</div>
+          <div class="hero-badge">Premium Home Delivery</div>
+          <div class="hero-badge">24/7 Digital Access</div>
+        </div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="location.href='#books'">📚 Browse Books</button>
+          <button class="btn btn-gold" onclick="location.href='#membership'">👤 Member Portal</button>
+          <button class="btn btn-ghost" onclick="location.href='#delivery'">🚚 Delivery Service</button>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>📚 Swikrit Ultra Digital Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#020617;
+  --card:#020617;
+  --card2:#0b1120;
+  --accent:#6366f1;
+  --accent2:#22c55e;
+  --danger:#ef4444;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial,sans-serif;}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#1f2937 0,#020617 55%),
+    radial-gradient(circle at bottom,#0f172a 0,#020617 60%);
+  color:var(--text);
+}
+header{
+  padding:18px 12px;
+  text-align:center;
+  background:linear-gradient(135deg,#6366f1,#22c55e);
+  color:white;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:.03em;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+}
+header small{display:block;font-size:12px;opacity:.9;}
+main{
+  max-width:1100px;
+  margin:20px auto 40px;
+  padding:0 12px;
+}
+.card{
+  background:radial-gradient(circle at top left,#111827,#020617);
+  border-radius:18px;
+  padding:18px 18px 20px;
+  margin-bottom:18px;
+  border:1px solid rgba(148,163,184,.25);
+  box-shadow:0 18px 45px rgba(15,23,42,.9);
+}
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.card-header h2{margin:0;font-size:18px;}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+  background:rgba(148,163,184,.15);
+  color:var(--muted);
+}
+.badge.green{background:rgba(34,197,94,.12);color:#bbf7d0;}
+.badge.red{background:rgba(239,68,68,.12);color:#fecaca;}
+.badge.blue{background:rgba(59,130,246,.12);color:#bfdbfe;}
+h3{margin:10px 0 6px;font-size:15px;}
+label{font-size:12px;color:var(--muted);}
+input,select{
+  width:100%;
+  padding:9px 10px;
+  margin-top:4px;
+  margin-bottom:8px;
+  border-radius:10px;
+  border:1px solid #1f2937;
+  background:#020617;
+  color:var(--text);
+  font-size:13px;
+}
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px rgba(99,102,241,.4);
+}
+button{
+  margin-top:6px;
+  padding:8px 14px;
+  border:none;
+  border-radius:999px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+button.secondary{background:#111827;}
+button.danger{background:var(--danger);}
+button.premium{background:var(--accent2);}
+button:disabled{opacity:.5;cursor:not-allowed;}
+#notification{
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:#111827;
+  border-radius:999px;
+  padding:9px 14px;
+  border:1px solid rgba(148,163,184,.4);
+  display:none;
+  font-size:13px;
+  box-shadow:0 18px 40px rgba(0,0,0,.7);
+}
+.flex{display:flex;gap:16px;flex-wrap:wrap;}
+.flex > .col{flex:1 1 260px;}
+.profile-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.profile-photo{
+  width:80px;height:80px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 3px rgba(99,102,241,.35);
+}
+.profile-meta p{margin:4px 0;font-size:13px;}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:11px;
+  background:rgba(15,23,42,.9);
+  border:1px solid rgba(148,163,184,.4);
+}
+.admin-only{border-style:dashed;}
+ul{padding-left:18px;margin:6px 0;font-size:13px;}
+li{margin:2px 0;}
+.small{font-size:11px;color:var(--muted);}
+.token-box{
+  font-size:11px;
+  background:#020617;
+  border-radius:10px;
+  padding:8px 10px;
+  border:1px dashed rgba(148,163,184,.4);
+  word-wrap:break-word;
+}
+.tagline{font-size:12px;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  📚 Swikrit Ultra Digital Library
+  <small>Secure • Admin‑Only • Premium • IndexedDB • Token‑Based</small>
+</header>
+
+<div id="notification"></div>
+
+<main>
+
+<!-- AUTH -->
+<section class="card">
+  <div class="card-header">
+    <h2>🔐 Authentication</h2>
+    <span class="badge blue">Local • Token • IndexedDB</span>
+  </div>
+  <div class="flex">
+    <div class="col">
+      <h3>Login</h3>
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="••••••••">
+      <button onclick="loginUser()">▶ Login</button>
+    </div>
+    <div class="col">
+      <h3>Register</h3>
+      <label>Full name</label>
+      <input id="regName" type="text" placeholder="Your name">
+      <label>Photo URL (optional)</label>
+      <input id="regPhoto" type="text" placeholder="https://...">
+      <label>Email</label>
+      <input id="regEmail" type="email" placeholder="you@example.com">
+      <label>Password</label>
+      <input id="regPass" type="password" placeholder="Create password">
+      <label>Role</label>
+      <select id="regRole">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="registerUser()">✨ Register</button>
+    </div>
+    <div class="col">
+      <h3>Forgot password</h3>
+      <label>Email</label>
+      <input id="fpEmail" type="email" placeholder="you@example.com">
+      <label>New password</label>
+      <input id="fpNewPass" type="password" placeholder="New password">
+      <button class="secondary" onclick="resetPassword()">♻ Reset password</button>
+      <p class="small">No email sending here – direct reset for demo.</p>
+    </div>
+  </div>
+  <button class="secondary" onclick="logoutUser()">⏏ Logout</button>
+</section>
+
+<!-- PROFILE -->
+<section class="card">
+  <div class="card-header">
+    <h2>👤 Profile</h2>
+    <span class="badge green">Live from IndexedDB</span>
+  </div>
+  <div class="profile-row">
+    <img id="profilePhoto" class="profile-photo"
+         src="https://via.placeholder.com/80x80.png?text=User" alt="Profile">
+    <div class="profile-meta">
+      <p><b>Name:</b> <span id="profileName">–</span></p>
+      <p><b>Email:</b> <span id="profileEmail">–</span></p>
+      <p><b>Role:</b> <span id="profileRole">–</span></p>
+      <p><b>Premium:</b> <span id="profilePremium">No</span></p>
+      <button class="premium" onclick="togglePremium()">💎 Toggle premium</button>
+    </div>
+  </div>
+  <p class="tagline">Login to see your live profile, role and premium status.</p>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="card admin-only" id="adminPanel">
+  <div class="card-header">
+    <h2>⚙ Admin dashboard</h2>
+    <span class="badge red">Admin‑only</span>
+  </div>
+  <p class="small">Visible only when logged in as <b>admin</b>. Enforced via token + role in IndexedDB.</p>
+
+  <div class="flex">
+    <div class="col">
+      <h3>Stats</h3>
+      <p><b>Total users:</b> <span id="statUsers">0</span></p>
+      <p><b>Total books:</b> <span id="statBooks">0</span></p>
+    </div>
+    <div class="col">
+      <h3>Add book</h3>
+      <label>Book title</label>
+      <input id="bookTitle" type="text" placeholder="Atomic Habits">
+      <button onclick="addBook()">➕ Add book</button>
+      <p class="small">Only admins can add books.</p>
+    </div>
+    <div class="col">
+      <h3>Books list</h3>
+      <ul id="bookList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOKEN INFO -->
+<section class="card">
+  <div class="card-header">
+    <h2>🔑 Session token</h2>
+    <span class="badge">JWT‑style • localStorage</span>
+  </div>
+  <p class="small">Header + payload + fake signature, stored in <code>localStorage.authToken</code>.</p>
+  <div id="tokenDisplay" class="token-box">No active token</div>
+</section>
+
+</main>
+
+<script>
+// ========== NOTIFICATION ==========
+function notify(msg){
+  const box=document.getElementById("notification");
+  box.textContent=msg;
+  box.style.display="block";
+  setTimeout(()=>box.style.display="none",2600);
+}
+
+// ========== SIMPLE HASH ==========
+function hash(str){return btoa(str);}
+
+// ========== JWT‑STYLE TOKEN ==========
+function createToken(payload){
+  const header={alg:"HS256",typ:"JWT"};
+  const h=btoa(JSON.stringify(header));
+  const p=btoa(JSON.stringify(payload));
+  const sig=btoa("swikrit-secret"); // fake signature
+  return `${h}.${p}.${sig}`;
+}
+function parseToken(token){
+  try{
+    const parts=token.split(".");
+    if(parts.length!==3) return null;
+    return JSON.parse(atob(parts[1]));
+  }catch(e){return null;}
+}
+
+// ========== INDEXEDDB CORE ==========
+let db;
+const DB_NAME="SwikritUltraLibraryDB";
+const DB_VERSION=1;
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    if(db){resolve();return;}
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=e=>{
+      db=e.target.result;
+      if(!db.objectStoreNames.contains("users")){
+        db.createObjectStore("users",{keyPath:"email"});
+      }
+      if(!db.objectStoreNames.contains("books")){
+        db.createObjectStore("books",{keyPath:"id",autoIncrement:true});
+      }
+    };
+    req.onsuccess=e=>{db=e.target.result;resolve();}
+    req.onerror=e=>reject(e);
+  });
+}
+function storeTx(name,mode){
+  return db.transaction(name,mode).objectStore(name);
+}
+
+// ========== USER HELPERS ==========
+function saveUser(user){
+  return new Promise((resolve,reject)=>{
+    const s=storeTx("users","readwrite");
+    const r=s.put(user);
+    r.onsuccess=()=>resolve();
+    r.onerror=e=>reject(e);
+  });
+}
+function getUser(email){
+  return new Promise((resolve,reject)=>{
+    const s=storeTx("users","readonly");
+    const r=s.get(email);
+    r.onsuccess=()=>resolve(r.result||null);
+    r.onerror=e=>reject(e);
+  });
+}
+function getAllUsers(){
+  return new Promise((resolve,reject)=>{
+    const s=storeTx("users","readonly");
+    const r=s.getAll();
+    r.onsuccess=()=>resolve(r.result||[]);
+    r.onerror=e=>reject(e);
+  });
+}
+
+// ========== BOOK HELPERS ==========
+function saveBook(title){
+  return new Promise((resolve,reject)=>{
+    const s=storeTx("books","readwrite");
+    const r=s.add({title});
+    r.onsuccess=()=>resolve();
+    r.onerror=e=>reject(e);
+  });
+}
+function getAllBooks(){
+  return new Promise((resolve,reject)=>{
+    const s=storeTx("books","readonly");
+    const r=s.getAll();
+    r.onsuccess=()=>resolve(r.result||[]);
+    r.onerror=e=>reject(e);
+  });
+}
+
+// ========== AUTH LOGIC ==========
+async function registerUser(){
+  await openDB();
+  const name=document.getElementById("regName").value.trim();
+  const photo=document.getElementById("regPhoto").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const pass=document.getElementById("regPass").value;
+  const role=document.getElementById("regRole").value;
+
+  if(!name || !email || !pass){
+    notify("Fill name, email and password");
+    return;
+  }
+
+  const existing=await getUser(email);
+  if(existing){notify("User already exists");return;}
+
+  const user={
+    email,
+    name,
+    photo:photo||"https://via.placeholder.com/80x80.png?text=User",
+    passwordHash:hash(pass),
+    role,
+    premium:false,
+    created:new Date().toISOString()
+  };
+  await saveUser(user);
+  notify("Registered successfully");
+}
+
+async function loginUser(){
+  await openDB();
+  const email=document.getElementById("loginEmail").value.trim();
+  const pass=document.getElementById("loginPass").value;
+
+  const user=await getUser(email);
+  if(!user){notify("User not found");return;}
+  if(user.passwordHash!==hash(pass)){notify("Wrong password");return;}
+
+  const payload={email:user.email,role:user.role,ts:Date.now()};
+  const token=createToken(payload);
+  localStorage.setItem("authToken",token);
+  notify("Login successful");
+  renderSession();
+}
+
+function logoutUser(){
+  localStorage.removeItem("authToken");
+  notify("Logged out");
+  renderSession();
+}
+
+// ========== FORGOT PASSWORD ==========
+async function resetPassword(){
+  await openDB();
+  const email=document.getElementById("fpEmail").value.trim();
+  const newPass=document.getElementById("fpNewPass").value;
+
+  if(!email || !newPass){notify("Fill email and new password");return;}
+
+  const user=await getUser(email);
+  if(!user){notify("User not found");return;}
+
+  user.passwordHash=hash(newPass);
+  await saveUser(user);
+  notify("Password reset");
+}
+
+// ========== PREMIUM ==========
+async function togglePremium(){
+  await openDB();
+  const token=localStorage.getItem("authToken");
+  const payload=parseToken(token||"");
+  if(!payload){notify("Login first");return;}
+
+  const user=await getUser(payload.email);
+  if(!user){notify("User not found");return;}
+
+  user.premium=!user.premium;
+  await saveUser(user);
+  notify("Premium: "+(user.premium?"Enabled":"Disabled"));
+  renderSession();
+}
+
+// ========== BOOKS (ADMIN‑ONLY) ==========
+async function addBook(){
+  await openDB();
+  const token=localStorage.getItem("authToken");
+  const payload=parseToken(token||"");
+  if(!payload || payload.role!=="admin"){
+    notify("Only admin can add books");
+    return;
+  }
+  const title=document.getElementById("bookTitle").value.trim();
+  if(!title){notify("Enter book title");return;}
+  await saveBook(title);
+  notify("Book added");
+  renderBooks();
+}
+
+// ========== RENDER ==========
+async function renderSession(){
+  await openDB();
+  const token=localStorage.getItem("authToken");
+  document.getElementById("tokenDisplay").textContent=token||"No active token";
+
+  const adminPanel=document.getElementById("adminPanel");
+  const profileName=document.getElementById("profileName");
+  const profileEmail=document.getElementById("profileEmail");
+  const profileRole=document.getElementById("profileRole");
+  const profilePremium=document.getElementById("profilePremium");
+  const profilePhoto=document.getElementById("profilePhoto");
+
+  if(!token){
+    adminPanel.style.display="none";
+    profileName.textContent="–";
+    profileEmail.textContent="–";
+    profileRole.textContent="–";
+    profilePremium.textContent="No";
+    profilePhoto.src="https://via.placeholder.com/80x80.png?text=User";
+    await renderBooks();
+    return;
+  }
+
+  const payload=parseToken(token);
+  if(!payload){adminPanel.style.display="none";return;}
+
+  const user=await getUser(payload.email);
+  if(!user){adminPanel.style.display="none";return;}
+
+  profileName.textContent=user.name;
+  profileEmail.textContent=user.email;
+  profileRole.textContent=user.role;
+  profilePremium.textContent=user.premium?"Yes":"No";
+  profilePhoto.src=user.photo;
+
+  adminPanel.style.display=user.role==="admin"?"block":"none";
+
+  const users=await getAllUsers();
+  document.getElementById("statUsers").textContent=users.length;
+
+  await renderBooks();
+}
+
+async function renderBooks(){
+  await openDB();
+  const books=await getAllBooks();
+  const list=document.getElementById("bookList");
+  list.innerHTML="";
+  books.forEach(b=>{
+    const li=document.createElement("li");
+    li.textContent=b.title;
+    list.appendChild(li);
+  });
+  document.getElementById("statBooks").textContent=books.length;
+}
+
+// ========== INIT ==========
+window.addEventListener("load",async()=>{
+  await openDB();
+  renderSession();
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- stats -->
+    <section id="stats">
+      <h2 class="section-title"><span>Library</span> Statistics</h2>
+      <div class="stats">
+        <div class="stat">
+          <h2 id="statBooks">25,000+</h2>
+          <p>Books</p>
+        </div>
+        <div class="stat">
+          <h2 id="statMembers">8,200+</h2>
+          <p>Members</p>
+        </div>
+        <div class="stat">
+          <h2>2,500+</h2>
+          <p>Research Journals</p>
+        </div>
+        <div class="stat">
+          <h2>24/7</h2>
+          <p>Digital Access</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- categories -->
+    <section>
+      <h2 class="section-title">Book <span>Categories</span></h2>
+      <div class="card-container">
+        <div class="card">💻 Programming</div>
+        <div class="card">💰 Finance</div>
+        <div class="card">🧠 Self Help</div>
+        <div class="card">🔬 Science</div>
+        <div class="card">📖 Novels</div>
+        <div class="card">🚀 Technology</div>
+      </div>
+    </section>
+
+    <!-- featured books + search -->
+    <section id="books">
+      <h2 class="section-title">Featured <span>Books</span></h2>
+
+      <div class="search-bar">
+        <div class="search-wrapper">
+          <input id="searchBook" type="text" placeholder="Search by title, author..." />
+          <button onclick="notify('Voice search coming soon')">🎙</button>
+        </div>
+      </div>
+
+      <div class="card-container" id="bookContainer">
+        <!-- book cards -->
+        <div class="card book-card" data-author="James Clear" data-category="Self Help" data-rating="4.9">
+          <img src="https://m.media-amazon.com/images/I/91bYsX41DVL.jpg" alt="Atomic Habits" />
+          <h3>Atomic Habits</h3>
+          <p>James Clear</p>
+          <p>⭐ 4.9</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Paulo Coelho" data-category="Novel" data-rating="4.8">
+          <img src="https://m.media-amazon.com/images/I/81BE7eeKzAL.jpg" alt="The Alchemist" />
+          <h3>The Alchemist</h3>
+          <p>Paulo Coelho</p>
+          <p>⭐ 4.8</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Robert Kiyosaki" data-category="Finance" data-rating="4.8">
+          <img src="https://m.media-amazon.com/images/I/71g2ednj0JL.jpg" alt="Rich Dad Poor Dad" />
+          <h3>Rich Dad Poor Dad</h3>
+          <p>Robert Kiyosaki</p>
+          <p>⭐ 4.8</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Yuval Noah Harari" data-category="Science" data-rating="4.8">
+          <img src="https://m.media-amazon.com/images/I/713jIoMO3UL.jpg" alt="Sapiens" />
+          <h3>Sapiens</h3>
+          <p>Yuval Noah Harari</p>
+          <p>⭐ 4.8</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Morgan Housel" data-category="Finance" data-rating="4.9">
+          <img src="https://m.media-amazon.com/images/I/71TRUbzcvaL.jpg" alt="Psychology of Money" />
+          <h3>Psychology Of Money</h3>
+          <p>Morgan Housel</p>
+          <p>⭐ 4.9</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Cal Newport" data-category="Self Help" data-rating="4.8">
+          <img src="https://m.media-amazon.com/images/I/71aFt4+OTOL.jpg" alt="Deep Work" />
+          <h3>Deep Work</h3>
+          <p>Cal Newport</p>
+          <p>⭐ 4.8</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Hector Garcia" data-category="Self Help" data-rating="4.7">
+          <img src="https://m.media-amazon.com/images/I/81bsw6fnUiL.jpg" alt="Ikigai" />
+          <h3>Ikigai</h3>
+          <p>Hector Garcia</p>
+          <p>⭐ 4.7</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+
+        <div class="card book-card" data-author="Robert Greene" data-category="Self Help" data-rating="4.9">
+          <img src="https://m.media-amazon.com/images/I/71KilybDOoL.jpg" alt="48 Laws of Power" />
+          <h3>48 Laws Of Power</h3>
+          <p>Robert Greene</p>
+          <p>⭐ 4.9</p>
+          <button class="btn btn-primary">Borrow</button>
+          <button class="btn btn-ghost wishlist">❤️ Wishlist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- delivery tracking + request -->
+    <section id="delivery">
+      <h2 class="section-title">🚚 Premium <span>Delivery & Tracking</span></h2>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:10px;">Live Delivery Tracking</h3>
+        <input type="text" id="trackingId" placeholder="Enter Tracking ID" />
+        <button class="btn btn-primary" onclick="trackDelivery()">Track Delivery</button>
+        <h3 id="deliveryStatus" style="margin-top:16px;"></h3>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Book Delivery Request</h3>
+        <form onsubmit="event.preventDefault();notify('Delivery request submitted');">
+          <input type="text" placeholder="Full Name" required />
+          <input type="number" placeholder="Age" required />
+          <select required>
+            <option value="">Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+          <input type="email" placeholder="Email" required />
+          <textarea placeholder="Address" required></textarea>
+          <select required>
+            <option value="">Select Package</option>
+            <option>1 Book - 1 Week - $10</option>
+            <option>3 Books - 2 Weeks - $20</option>
+            <option>5 Books - 1 Month - $35</option>
+            <option>10 Books - 2 Months - $60</option>
+          </select>
+          <select required>
+            <option value="">Payment Method</option>
+            <option>Visa Card</option>
+            <option>MasterCard</option>
+            <option>PayPay</option>
+            <option>AU PAY</option>
+            <option>Google Pay</option>
+            <option>Cash On Delivery</option>
+          </select>
+          <button class="btn btn-gold" type="submit">Request Delivery</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- member portal -->
+    <section id="membership">
+      <h2 class="section-title">👤 Member <span>Portal</span></h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Login</h3>
+          <input type="email" id="loginEmail" placeholder="Email" />
+          <input type="password" id="loginPassword" placeholder="Password" />
+          <button class="btn btn-primary" onclick="loginUser()">Login</button>
+        </div>
+
+        <div class="card">
+          <h3>Register</h3>
+          <input type="text" id="registerName" placeholder="Full Name" />
+          <input type="email" id="registerEmail" placeholder="Email" />
+          <input type="password" id="registerPassword" placeholder="Password" />
+          <button class="btn btn-gold" onclick="registerUser()">Register</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- wishlist -->
+    <section>
+      <h2 class="section-title">❤️ My <span>Wishlist</span></h2>
+      <div id="wishlistContainer" class="card-container"></div>
+    </section>
+
+    <!-- newsletter -->
+    <section>
+      <h2 class="section-title">📩 <span>Newsletter</span></h2>
+      <div class="card">
+        <p style="margin-bottom:10px;">Get updates on new books, notes and exam resources.</p>
+        <input type="email" id="newsletterEmail" placeholder="Enter Email" />
+        <button class="btn btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- trending -->
+    <section>
+      <h2 class="section-title">🔥 Trending <span>Books</span></h2>
+      <div class="card">
+        <marquee scrollamount="8">
+          📚 Atomic Habits | 📚 Deep Work | 📚 Sapiens | 📚 Harry Potter |
+          📚 Rich Dad Poor Dad | 📚 Ikigai | 📚 Psychology Of Money | 📚 48 Laws Of Power
+        </marquee>
+      </div>
+    </section>
+
+    <!-- reading progress -->
+    <section>
+      <h2 class="section-title">📖 Reading <span>Progress</span></h2>
+      <div class="card">
+        <h3>Atomic Habits</h3>
+        <progress value="70" max="100"></progress>
+        <p style="margin-top:8px;">70% Completed</p>
+      </div>
+    </section>
+
+    <!-- about + rules -->
+    <section id="about">
+      <h2 class="section-title">About <span>Our Library</span></h2>
+      <div class="card" style="margin-bottom:22px;">
+        <p>
+          Swikrit Digital Library provides access to thousands of books, journals, research papers,
+          and educational resources. Students and researchers can access our collection online or
+          borrow books through our premium home delivery service.
+        </p>
+      </div>
+
+      <h2 class="section-title">Library <span>Rules</span></h2>
+      <div class="card">
+        <ul style="padding-left:18px;line-height:1.7;font-size:14px;">
+          <li>Maintain silence inside the library.</li>
+          <li>Return borrowed books on time.</li>
+          <li>Membership card is required for borrowing.</li>
+          <li>Damaged books may incur fines.</li>
+          <li>Digital resources are for educational use only.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- admin dashboard -->
+    <section id="adminPanel" style="display:none;">
+      <h2 class="section-title">⚙ Admin <span>Dashboard</span></h2>
+
+      <div class="stats" style="margin-bottom:24px;">
+        <div class="stat">
+          <h2 id="bookCount">10</h2>
+          <p>Total Featured Books</p>
+        </div>
+        <div class="stat">
+          <h2 id="memberCount">0</h2>
+          <p>Registered Members</p>
+        </div>
+        <div class="stat">
+          <h2>₹50,000</h2>
+          <p>Estimated Revenue</p>
+        </div>
+        <div class="stat">
+          <h2>97%</h2>
+          <p>Satisfaction</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Add New Book (Display Only)</h3>
+        <input type="text" id="newBookName" placeholder="Book Name" />
+        <button class="btn btn-gold" onclick="addBook()">Add Book</button>
+      </div>
+
+      <button class="btn btn-ghost" style="margin-top:20px;" onclick="logoutAdmin()">Logout</button>
+    </section>
+  </main>
+
+  <footer>
+    <h2>📚 Swikrit Digital Library</h2>
+    <p>Knowledge For Everyone</p>
+    <p>
+      Email:
+      <a href="mailto:swikritkoirala@gmail.com">swikritkoirala@gmail.com</a>
+    </p>
+    <p>© <span id="year"></span> All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // loader
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+      }, 900);
+    });
+
+    // year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // notification
+    function notify(message){
+      const box = document.getElementById("notification");
+      box.innerText = message;
+      box.style.display = "block";
+      setTimeout(() => {
+        box.style.display = "none";
+      }, 2800);
+    }
+
+    // search (title + author)
+    const searchInput = document.getElementById("searchBook");
+    if(searchInput){
+      searchInput.addEventListener("keyup", function(){
+        const filter = this.value.toLowerCase();
+        const books = document.querySelectorAll(".book-card");
+        books.forEach(book => {
+          const title = book.querySelector("h3").innerText.toLowerCase();
+          const author = book.dataset.author.toLowerCase();
+          book.style.display = (title.includes(filter) || author.includes(filter)) ? "block" : "none";
+        });
+      });
+    }
+
+    // delivery tracking
+    function trackDelivery(){
+      const statuses = [
+        "📦 Order Confirmed",
+        "🚚 Book Dispatched",
+        "🚛 In Transit",
+        "📍 Near Your Location",
+        "✅ Delivered"
+      ];
+      const status = statuses[Math.floor(Math.random() * statuses.length)];
+      document.getElementById("deliveryStatus").innerText = status;
+    }
+
+    // register
+    function registerUser(){
+      const name = document.getElementById("registerName").value;
+      const email = document.getElementById("registerEmail").value;
+      const password = document.getElementById("registerPassword").value;
+
+      if(!name || !email || !password){
+        notify("Please fill all fields");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      users.push({ name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      document.getElementById("memberCount").innerText = users.length;
+      notify("Registration Successful");
+    }
+
+    // login
+    function loginUser(){
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const found = users.find(user => user.email === email && user.password === password);
+
+      if(found){
+        notify("Welcome " + found.name);
+      }else{
+        notify("Invalid Credentials");
+      }
+    }
+
+    // newsletter
+    function subscribeNewsletter(){
+      const email = document.getElementById("newsletterEmail").value;
+      if(!email){
+        notify("Enter a valid email");
+        return;
+      }
+      localStorage.setItem("newsletter", email);
+      notify("Subscribed Successfully");
+    }
+
+    // wishlist
+    function setupWishlist(){
+      const wishlistButtons = document.querySelectorAll(".wishlist");
+      wishlistButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const title = btn.parentElement.querySelector("h3").innerText;
+          let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+          wishlist.push(title);
+          localStorage.setItem("wishlist", JSON.stringify(wishlist));
+          renderWishlist();
+          notify(title + " added to wishlist");
+        });
+      });
+    }
+
+    function renderWishlist(){
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      const container = document.getElementById("wishlistContainer");
+      if(!container) return;
+      container.innerHTML = "";
+      wishlist.forEach(book => {
+        container.innerHTML += `
+          <div class="card">
+            <h3>${book}</h3>
+          </div>
+        `;
+      });
+    }
+
+    setupWishlist();
+    renderWishlist();
+
+    // admin modal
+    function showAdminLogin(){
+      document.getElementById("adminModal").style.display = "flex";
+    }
+
+    function loginAdmin(){
+      const user = document.getElementById("adminUser").value;
+      const pass = document.getElementById("adminPass").value;
+
+      if(user === "admin" && pass === "1234"){
+        document.getElementById("adminModal").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("loginError").innerText = "";
+        notify("Admin logged in");
+      }else{
+        document.getElementById("loginError").innerText = "Invalid credentials";
+      }
+    }
+
+    function logoutAdmin(){
+      document.getElementById("adminPanel").style.display = "none";
+      notify("Admin logged out");
+    }
+
+    // add book (admin)
+    function addBook(){
+      const name = document.getElementById("newBookName").value;
+      if(!name){
+        notify("Enter book name");
+        return;
+      }
+      let count = parseInt(document.getElementById("bookCount").innerText, 10) || 0;
+      document.getElementById("bookCount").innerText = count + 1;
+      notify(`Book "${name}" added (display only)`);
+      document.getElementById("newBookName").value = "";
+    }
+
+    // fake dynamic stats (front page)
+    setInterval(() => {
+      const baseBooks = 25000;
+      const baseMembers = 8200;
+      document.getElementById("statBooks").innerText = (baseBooks + Math.floor(Math.random()*200)).toLocaleString() + "+";
+      document.getElementById("statMembers").innerText = (baseMembers + Math.floor(Math.random()*80)).toLocaleString() + "+";
+    }, 4000);
+
+    // theme engine
+    function setTheme(mode){
+      if(mode === 'dark'){
+        document.documentElement.style.setProperty('--bg-main','#050b18');
+        document.documentElement.style.setProperty('--bg-card','rgba(15,23,42,.85)');
+        document.documentElement.style.setProperty('--bg-card-soft','rgba(15,23,42,.7)');
+        document.documentElement.style.setProperty('--text-main','#e5e7eb');
+        document.documentElement.style.setProperty('--text-soft','#9ca3af');
+      }else if(mode === 'gold'){
+        document.documentElement.style.setProperty('--bg-main','#0b0a05');
+        document.documentElement.style.setProperty('--bg-card','rgba(24,20,10,.9)');
+        document.documentElement.style.setProperty('--bg-card-soft','rgba(24,20,10,.8)');
+        document.documentElement.style.setProperty('--text-main','#fef9c3');
+        document.documentElement.style.setProperty('--text-soft','#eab308');
+      }else if(mode === 'amoled'){
+        document.documentElement.style.setProperty('--bg-main','#000000');
+        document.documentElement.style.setProperty('--bg-card','rgba(10,10,10,.95)');
+        document.documentElement.style.setProperty('--bg-card-soft','rgba(10,10,10,.85)');
+        document.documentElement.style.setProperty('--text-main','#e5e7eb');
+        document.documentElement.style.setProperty('--text-soft','#9ca3af');
+      }else if(mode === 'light'){
+        document.documentElement.style.setProperty('--bg-main','#f3f4f6');
+        document.documentElement.style.setProperty('--bg-card','rgba(255,255,255,.9)');
+        document.documentElement.style.setProperty('--bg-card-soft','rgba(255,255,255,.85)');
+        document.documentElement.style.setProperty('--text-main','#111827');
+        document.documentElement.style.setProperty('--text-soft','#4b5563');
+      }
+      localStorage.setItem("swikritTheme", mode);
+    }
+
+    // load saved theme
+    const savedTheme = localStorage.getItem("swikritTheme");
+    if(savedTheme){
+      setTheme(savedTheme);
+    }
+  </script>
+</body>
+</html>
